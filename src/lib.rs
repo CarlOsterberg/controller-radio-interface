@@ -41,7 +41,7 @@ pub const PACKET_SIZE: usize = 17;
 
 /// Wire format version. Bump this whenever the byte layout changes;
 /// `deserialize` rejects any buffer whose version byte doesn't match.
-pub const FORMAT_VERSION: u8 = 1;
+pub const FORMAT_VERSION: u8 = 2;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
@@ -163,6 +163,21 @@ pub struct ControllerState {
 }
 
 impl ControllerState {
+    pub fn new() -> ControllerState {
+        ControllerState
+        {
+            left_x: 0,
+            left_y: 0,
+            right_x: 0,
+            right_y: 0,
+            left_trigger: 0,
+            right_trigger: 0,
+            dpad_x: 0,
+            dpad_y: 0,
+            buttons: 0,
+        }
+    }
+
     pub fn set_axis(&mut self, axis: Axis, value: i16) {
         match axis {
             Axis::LeftStickX => self.left_x = value,
